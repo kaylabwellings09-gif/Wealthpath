@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WealthPath | Build Real Income</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#020617;
+  --card:#020617;
+  --primary:#22c55e;
+  --text:#f8fafc;
+  --muted:#94a3b8;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,system-ui,sans-serif;}
+body{background:var(--bg);color:var(--text);line-height:1.6;}
+header{display:flex;justify-content:space-between;align-items:center;padding:1.5rem 6%;position:sticky;top:0;background:rgba(2,6,23,0.85);backdrop-filter:blur(12px);}
+header h1{color:var(--primary);}
+header nav a{margin-left:2rem;text-decoration:none;color:var(--text);font-weight:500;}
+.hero{text-align:center;padding:6rem 6%;}
+.hero h1{font-size:3.5rem;margin-bottom:1rem;}
+.hero p{color:var(--muted);max-width:600px;margin:0 auto 2rem;}
+.btn{padding:1rem 2.5rem;background:var(--primary);color:#022c22;border:none;border-radius:50px;font-weight:700;font-size:1rem;cursor:pointer;text-decoration:none;}
+section{padding:5rem 6%;}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2rem;}
+.card{background:var(--card);border:1px solid #1e293b;border-radius:1rem;padding:2rem;}
+.card h3{color:var(--primary);margin-bottom:1rem;}
+.card p{color:var(--muted);}
+.testimonial{font-style:italic;color:#cbd5f5;}
+.coaching{text-align:center;}
+.coaching h2{font-size:2.5rem;margin-bottom:1rem;}
+.pricing{max-width:400px;margin:3rem auto 0;background:linear-gradient(135deg,var(--primary),#16a34a);color:#022c22;border-radius:1.5rem;padding:3rem;}
+.pricing h3{font-size:1.5rem;}
+.pricing p{margin:1rem 0;font-weight:500;}
+footer{text-align:center;padding:2rem;color:var(--muted);font-size:0.9rem;}
+textarea, input{width:100%;padding:1rem;margin:0.5rem 0;border-radius:8px;border:none;}
+</style>
+</head>
+<body>
+
+<header>
+<h1>WealthPath</h1>
+<nav>
+<a href="#programs">Programs</a>
+<a href="#apply">Apply</a>
+<a href="#dashboard">Dashboard</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>Build Real Income With Structure, Not Guesswork</h1>
+<p>WealthPath provides high-level coaching systems for people ready to execute and build sustainable income.</p>
+<a class="btn" href="#apply">Apply for Coaching</a>
+</section>
+
+<section id="programs">
+<h2>Our Programs</h2>
+<div class="grid">
+<div class="card">
+<h3>WealthPath Private (1:1 Coaching)</h3>
+<p>Weekly private calls, custom income strategy, direct support, AI Money Coach access. <strong>Application required</strong></p>
+<a class="btn" href="#apply">Apply</a>
+</div>
+<div class="card">
+<h3>WealthPath Core (Group Coaching)</h3>
+<p>Weekly group calls, proven roadmap, community, AI Money Coach access. <strong>Limited cohorts</strong></p>
+<a class="btn" href="#apply">Apply</a>
+</div>
+</div>
+</section>
+
+<section id="testimonials">
+<h2>Client Results</h2>
+<div class="grid">
+<div class="card testimonial">“This gave me clarity I couldn’t find anywhere else.”</div>
+<div class="card testimonial">“I finally knew exactly what to focus on.”</div>
+<div class="card testimonial">“I stopped guessing and started executing.”</div>
+</div>
+</section>
+
+<section id="apply" class="coaching">
+<h2>Apply for Coaching</h2>
+<p>Only serious applicants will be accepted. Complete the form below:</p>
+<form id="applicationForm">
+<input required placeholder="Full Name" id="name">
+<input type="email" required placeholder="Email" id="email">
+<input placeholder="Current Monthly Income" id="currentIncome">
+<input placeholder="Target Monthly Income" id="targetIncome">
+<textarea placeholder="Why should we work together?" id="reason"></textarea>
+<button type="submit">Submit Application</button>
+</form>
+<p id="applicationMsg"></p>
+</section>
+
+<section id="book" class="coaching">
+<h2>Book Your Strategy Call</h2>
+<p>After your application is approved, schedule your 30–45 min strategy call below:</p>
+<iframe src="https://calendly.com/YOURNAME/strategy-call" width="100%" height="700" frameborder="0"></iframe>
+</section>
+
+<section id="pay" class="coaching">
+<h2>Complete Your Enrollment</h2>
+<p>Choose your program below to pay securely:</p>
+<a class="btn" href="https://buy.stripe.com/YOUR_1ON1_LINK" target="_blank">Pay for 1:1 Coaching</a>
+<a class="btn" href="https://buy.stripe.com/YOUR_GROUP_LINK" target="_blank">Pay for Group Coaching</a>
+</section>
+
+<section id="dashboard" class="coaching">
+<h2>WealthPath Dashboard</h2>
+<p>Access your program, resources, AI Money Coach, and call replays below:</p>
+<div class="card">
+<h3>Your Program</h3>
+<p>✔ Weekly Calls</p>
+<p>✔ Resources</p>
+<p>✔ AI Money Coach</p>
+</div>
+<div class="card">
+<h3>Quick Links</h3>
+<a class="btn" href="#ai-coach">AI Money Coach</a>
+<a class="btn" href="#">Call Replays</a>
+<a class="btn" href="#">Community</a>
+</div>
+</section>
+
+<section id="ai-coach" class="coaching">
+<h2>WealthPath AI Money Coach</h2>
+<p>Ask questions about income, scaling, offers, or strategy.</p>
+<textarea id="aiQuestion" placeholder="Ask your question..."></textarea>
+<button class="btn" onclick="askAI()">Ask Coach</button>
+<p id="aiResponse"></p>
+</section>
+
+<footer>
+© 2026 WealthPath. Educational content only. No income guarantees. Results depend on individual effort.
+</footer>
+
+<script>
+// Application Form Submission
+document.getElementById('applicationForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  document.getElementById('applicationMsg').innerText = "Application submitted! We will review and send your strategy call link.";
+  this.reset();
+});
+
+// AI Coach Example (Front-end fetch to your backend)
+async function askAI(){
+  const question = document.getElementById('aiQuestion').value;
+  if(!question){ alert("Please enter a question"); return; }
+  document.getElementById('aiResponse').innerText = "Thinking...";
+  try{
+    const res = await fetch("https://your-backend-url.com/api/ai", {
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json",
+        "Authorization":"Bearer " + localStorage.getItem("token")
+      },
+      body:JSON.stringify({ question })
+    });
+    const data = await res.json();
+    document.getElementById('aiResponse').innerText = data.reply;
+  }catch(err){
+    document.getElementById('aiResponse').innerText = "Error connecting to AI Coach.";
+  }
+}
+</script>
+
+</body>
+</html>
